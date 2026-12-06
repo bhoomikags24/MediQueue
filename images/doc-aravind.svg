@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Dr. Aravind Kulkarni">
+  <defs>
+    <linearGradient id="bg-aravind" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="coat-k" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF2F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg-aravind)"/>
+  <path d="M48 240 C52 174 78 154 120 154 C162 154 188 174 192 240 Z" fill="url(#coat-k)"/>
+  <path d="M96 154 L120 206 L144 154 Z" fill="#147D83"/>
+  <path d="M108 154 L120 198 L132 154 Z" fill="#0F6469"/>
+  <rect x="107" y="130" width="26" height="30" rx="10" fill="#CC8E6B"/>
+  <ellipse cx="120" cy="95" rx="35" ry="42" fill="#D89A77"/>
+  <path d="M84 86 C85 55 106 48 124 49 C145 50 156 64 156 86 C149 72 135 67 120 67 C103 67 91 74 84 86 Z" fill="#475569"/>
+  <path d="M88 76 C94 65 108 60 120 60" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="93" y="88" width="22" height="14" rx="4" fill="none" stroke="#334155" stroke-width="2.3"/>
+  <rect x="125" y="88" width="22" height="14" rx="4" fill="none" stroke="#334155" stroke-width="2.3"/>
+  <line x1="115" y1="95" x2="125" y2="95" stroke="#334155" stroke-width="2.3"/>
+  <circle cx="104" cy="95" r="3" fill="#1E293B"/>
+  <circle cx="136" cy="95" r="3" fill="#1E293B"/>
+  <path d="M110 118 Q120 124 130 118" fill="none" stroke="#8C4E3E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M88 162 C82 192 92 216 114 220" fill="none" stroke="#102A43" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M152 162 C158 192 148 216 126 220" fill="none" stroke="#102A43" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="150" cy="204" r="8" fill="#CBD5E1" stroke="#475569" stroke-width="2.5"/>
+</svg>

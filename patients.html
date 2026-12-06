@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediQueue – Patient Registration &amp; Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="patients">
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu">
+  <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Primary Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            <path d="M7 11h2.5l1.5-2.5 2 5 1.5-2.5H17"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MediQueue</span>
+          <span class="brand-subtitle">Clinic Management</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="patients.html" class="nav-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Patients</span>
+        </a>
+        <a href="doctors.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+          <span>Doctors</span>
+        </a>
+        <a href="appointments.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          <span>Appointments</span>
+        </a>
+        <a href="queue.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Patient Queue</span>
+        </a>
+        <a href="history.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+          <span>Appointment History</span>
+        </a>
+
+        <div class="nav-divider" role="separator"></div>
+
+        <a href="#settings-modal" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+        <a href="#logout-modal" class="nav-link nav-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-illustration" aria-hidden="true">
+        <svg viewBox="0 0 220 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 105 Q55 72 115 92 T220 84 L220 118 L0 118 Z" fill="#147D83" opacity="0.26"/>
+          <path d="M0 110 Q75 88 150 100 T220 96 L220 118 L0 118 Z" fill="#55C5B7" opacity="0.22"/>
+          <rect x="44" y="42" width="132" height="66" rx="6" fill="#E8F5F3" opacity="0.95"/>
+          <rect x="76" y="24" width="68" height="84" rx="6" fill="#FFFFFF"/>
+          <rect x="97" y="12" width="26" height="22" rx="11" fill="#147D83"/>
+          <path d="M110 17 V29 M104 23 H116" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <rect x="86" y="42" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="104" y="42" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="122" y="42" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="86" y="60" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="104" y="60" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="122" y="60" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="54" y="56" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="54" y="74" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="154" y="56" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="154" y="74" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="101" y="84" width="18" height="24" rx="3" fill="#147D83"/>
+          <circle cx="28" cy="86" r="12" fill="#55C5B7" opacity="0.7"/>
+          <circle cx="192" cy="88" r="11" fill="#55C5B7" opacity="0.7"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <label for="sidebar-toggle" class="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </label>
+          <div class="page-heading-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          </div>
+          <div class="page-title-block">
+            <h1 class="page-title">Register New Patient</h1>
+            <p class="page-subtitle">Add and maintain patient information.</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" placeholder="Search patients by ID, name, phone..." aria-label="Search patients">
+          </div>
+
+          <details class="notif-details">
+            <summary class="notif-trigger" aria-label="View notifications">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </summary>
+            <div class="notif-dropdown">
+              <div class="notif-header">
+                <span>Registration Desk</span>
+                <span class="badge badge-general">2 Updates</span>
+              </div>
+              <div class="notif-item">
+                Patient <strong>PT-2026-0250</strong> (Diya Deshmukh) registration verified.
+                <span class="notif-time">12 mins ago</span>
+              </div>
+              <div class="notif-item">
+                3 walk-in patients awaiting OPD intake at Desk 1.
+                <span class="notif-time">28 mins ago</span>
+              </div>
+            </div>
+          </details>
+
+          <div class="admin-profile">
+            <img src="images/admin-avatar.jpg" alt="Administrator Profile" class="admin-avatar">
+            <div class="admin-info">
+              <span class="admin-name">Administrator</span>
+              <span class="admin-role">Clinic Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area fade-in">
+        <!-- Pure CSS Feedback Banner on Form Validation Submit -->
+        <div id="patient-saved" class="demo-banner" role="status">
+          <span><strong>Validation Passed (Frontend Preview):</strong> Patient registration details are properly formatted. Connect a Java OOP backend to persist records.</span>
+          <a href="#" class="btn btn-outline btn-sm">Dismiss</a>
+        </div>
+
+        <!-- Patient Registration Form Card -->
+        <section class="card" aria-label="Patient Registration Form">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </div>
+              <div>
+                <h2 class="card-title">Patient Intake &amp; Registration Form</h2>
+                <p class="card-subtitle">Fields marked with <span class="required-star">*</span> are mandatory for patient onboarding.</p>
+              </div>
+            </div>
+            <span class="code-pill" id="next-patient-pill">Next Auto ID: PT-2026-0251</span>
+          </div>
+
+          <div class="card-body">
+            <form id="patient-form" action="#patient-saved" method="post">
+              <p class="form-section-title">1. Personal Identification</p>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="patient-id" class="form-label">Patient ID <span class="required-star">*</span></label>
+                  <input type="text" id="patient-id" name="patientId" class="form-control" value="PT-2026-0251" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="full-name" class="form-label">Full Name <span class="required-star">*</span></label>
+                  <input type="text" id="full-name" name="fullName" class="form-control" placeholder="e.g., Aarav Sharma" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="dob" class="form-label">Date of Birth <span class="required-star">*</span></label>
+                  <input type="date" id="dob" name="dob" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="age" class="form-label">Age <span class="required-star">*</span></label>
+                  <input type="number" id="age" name="age" class="form-control" min="0" max="120" placeholder="Years" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="gender" class="form-label">Gender <span class="required-star">*</span></label>
+                  <select id="gender" name="gender" class="form-select" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="blood-group" class="form-label">Blood Group <span class="required-star">*</span></label>
+                  <select id="blood-group" name="bloodGroup" class="form-select" required>
+                    <option value="">Select blood group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+              </div>
+
+              <p class="form-section-title" style="margin-top: 22px;">2. Contact &amp; Emergency Details</p>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="phone" class="form-label">Phone Number <span class="required-star">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98450 12345" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email" class="form-label">Email Address <span class="required-star">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="patient@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="emergency-contact" class="form-label">Emergency Contact <span class="required-star">*</span></label>
+                  <input type="text" id="emergency-contact" name="emergencyContact" class="form-control" placeholder="Name &amp; Phone (+91 ...)" required>
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="address" class="form-label">Residential Address <span class="required-star">*</span></label>
+                  <input type="text" id="address" name="address" class="form-control" placeholder="House No., Street, Locality, City, PIN" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="patient-type" class="form-label">Patient Type <span class="required-star">*</span></label>
+                  <select id="patient-type" name="patientType" class="form-select" required>
+                    <option value="">Select patient type</option>
+                    <option value="Outpatient">Outpatient (OPD)</option>
+                    <option value="Inpatient">Inpatient (IPD)</option>
+                    <option value="Emergency">Emergency Walk-In</option>
+                    <option value="Follow-Up">Follow-Up Visit</option>
+                    <option value="Health Checkup">Preventive Health Checkup</option>
+                  </select>
+                </div>
+              </div>
+
+              <p class="form-section-title" style="margin-top: 22px;">3. Clinical Background</p>
+              <div class="form-grid">
+                <div class="form-group span-all">
+                  <label for="medical-history" class="form-label">Medical History &amp; Allergies</label>
+                  <textarea id="medical-history" name="medicalHistory" class="form-textarea" placeholder="Document chronic conditions (e.g., Hypertension, Diabetes), known drug allergies, past surgeries, or ongoing medications..."></textarea>
+                  <span class="field-hint">Optional intake notes visible to assigned consulting physicians.</span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-ghost">Reset</button>
+                <button type="submit" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  Save Patient
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Patient Directory Table -->
+        <section class="card" aria-label="Registered Patient Directory">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h2 class="card-title">Patient Directory</h2>
+                <p class="card-subtitle">Recently registered and active clinic patients.</p>
+              </div>
+            </div>
+            <a href="appointments.html" class="btn btn-outline btn-sm">Schedule Visit &rarr;</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Full Name</th>
+                  <th>Age / Gender</th>
+                  <th>Blood Group</th>
+                  <th>Contact Info</th>
+                  <th>Patient Type</th>
+                  <th>Emergency Contact</th>
+                  <th>Medical Note</th>
+                </tr>
+              </thead>
+              <tbody id="patients-directory-body">
+                <tr>
+                  <td><span class="code-pill">PT-2026-0244</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-blue">RK</span>
+                      <div>
+                        <span>Rohan Kumar</span>
+                        <span class="user-cell-sub">Indiranagar, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>34 yrs / Male</td>
+                  <td><span class="badge badge-emergency">O+</span></td>
+                  <td>+91 98451 22014<span class="user-cell-sub">rohan.kumar@mail.in</span></td>
+                  <td><span class="badge badge-general">Outpatient</span></td>
+                  <td>Meera Kumar (+91 98451 22015)</td>
+                  <td>Seasonal fever &amp; sinusitis</td>
+                </tr>
+                <tr>
+                  <td><span class="code-pill">PT-2026-0245</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-amber">SP</span>
+                      <div>
+                        <span>Sneha Patel</span>
+                        <span class="user-cell-sub">Jayanagar, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>48 yrs / Female</td>
+                  <td><span class="badge badge-emergency">B+</span></td>
+                  <td>+91 99002 34819<span class="user-cell-sub">sneha.patel@mail.in</span></td>
+                  <td><span class="badge badge-consulting">Follow-Up</span></td>
+                  <td>Rajesh Patel (+91 99002 34820)</td>
+                  <td>Mild hypertension (controlled)</td>
+                </tr>
+                <tr>
+                  <td><span class="code-pill">PT-2026-0246</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-purple">AM</span>
+                      <div>
+                        <span>Arjun Menon</span>
+                        <span class="user-cell-sub">Koramangala, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>29 yrs / Male</td>
+                  <td><span class="badge badge-emergency">A+</span></td>
+                  <td>+91 97410 88231<span class="user-cell-sub">arjun.menon@mail.in</span></td>
+                  <td><span class="badge badge-general">Outpatient</span></td>
+                  <td>Lakshmi Menon (+91 97410 88230)</td>
+                  <td>Sports knee ligament strain</td>
+                </tr>
+                <tr>
+                  <td><span class="code-pill">PT-2026-0247</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-teal">KR</span>
+                      <div>
+                        <span>Kavya R</span>
+                        <span class="user-cell-sub">Malleshwaram, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>24 yrs / Female</td>
+                  <td><span class="badge badge-emergency">AB+</span></td>
+                  <td>+91 96114 75902<span class="user-cell-sub">kavya.r@mail.in</span></td>
+                  <td><span class="badge badge-general">Outpatient</span></td>
+                  <td>Ramesh R (+91 96114 75900)</td>
+                  <td>Allergic dermatitis (penicillin allergy)</td>
+                </tr>
+                <tr>
+                  <td><span class="code-pill">PT-2026-0248</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-rose">SV</span>
+                      <div>
+                        <span>Suresh Verma</span>
+                        <span class="user-cell-sub">Whitefield, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>61 yrs / Male</td>
+                  <td><span class="badge badge-emergency">O-</span></td>
+                  <td>+91 98860 55412<span class="user-cell-sub">suresh.verma@mail.in</span></td>
+                  <td><span class="badge badge-emergency">Emergency</span></td>
+                  <td>Anita Verma (+91 98860 55413)</td>
+                  <td>Type-2 Diabetes, Cardiac monitoring</td>
+                </tr>
+                <tr>
+                  <td><span class="code-pill">PT-2026-0249</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-indigo">MG</span>
+                      <div>
+                        <span>Manish Gowda</span>
+                        <span class="user-cell-sub">HSR Layout, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>09 yrs / Male</td>
+                  <td><span class="badge badge-emergency">B-</span></td>
+                  <td>+91 94480 61209<span class="user-cell-sub">gowda.family@mail.in</span></td>
+                  <td><span class="badge badge-general">Outpatient</span></td>
+                  <td>Prakash Gowda (+91 94480 61209)</td>
+                  <td>Pediatric immunization &amp; checkup</td>
+                </tr>
+                <tr>
+                  <td><span class="code-pill">PT-2026-0250</span></td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar-initials av-teal">DD</span>
+                      <div>
+                        <span>Diya Deshmukh</span>
+                        <span class="user-cell-sub">Sadashivanagar, Bengaluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>42 yrs / Female</td>
+                  <td><span class="badge badge-emergency">A-</span></td>
+                  <td>+91 99801 44718<span class="user-cell-sub">diya.d@mail.in</span></td>
+                  <td><span class="badge badge-scheduled">Inpatient</span></td>
+                  <td>Nikhil Deshmukh (+91 99801 44719)</td>
+                  <td>Post-operative orthopedic recovery</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="patients-count-footer">Showing <strong>1–7</strong> of <strong>250</strong> registered patients</span>
+            <div class="pagination" aria-label="Directory Pagination">
+              <a href="patients.html" class="page-btn active">1</a>
+              <a href="patients.html" class="page-btn">2</a>
+              <a href="patients.html" class="page-btn">3</a>
+              <a href="patients.html" class="page-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Pure CSS Settings Modal -->
+  <div id="settings-modal" class="css-modal" role="dialog" aria-labelledby="settings-title">
+    <div class="css-modal-card">
+      <div class="css-modal-header">
+        <h3 id="settings-title">Clinic System Settings</h3>
+        <a href="#" class="modal-close" aria-label="Close modal">&times;</a>
+      </div>
+      <div class="css-modal-body">
+        <div class="setting-row">
+          <div>
+            <span>Clinic Operating Hours</span><br>
+            <small>Mon – Sat • 08:30 AM – 08:00 PM</small>
+          </div>
+          <span class="badge badge-available">Active</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <span>Patient ID Format</span><br>
+            <small>PT-YYYY-NNNN Auto Increment</small>
+          </div>
+          <span class="code-pill">ENABLED</span>
+        </div>
+      </div>
+      <div class="css-modal-footer">
+        <a href="#" class="btn btn-primary btn-sm">Done</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure CSS Logout Modal -->
+  <div id="logout-modal" class="css-modal" role="dialog" aria-labelledby="logout-title">
+    <div class="css-modal-card">
+      <div class="css-modal-header">
+        <h3 id="logout-title">End Administrator Session?</h3>
+        <a href="#" class="modal-close" aria-label="Close modal">&times;</a>
+      </div>
+      <div class="css-modal-body">
+        <p>You are currently signed in as <strong>Administrator (Clinic Admin)</strong>. Return to the dashboard or close this dialog.</p>
+      </div>
+      <div class="css-modal-footer">
+        <a href="#" class="btn btn-ghost btn-sm">Stay Signed In</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Confirm Logout</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

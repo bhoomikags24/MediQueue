@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediQueue – Clinic Appointment &amp; Patient Queue Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu">
+  <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Primary Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            <path d="M7 11h2.5l1.5-2.5 2 5 1.5-2.5H17"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MediQueue</span>
+          <span class="brand-subtitle">Clinic Management</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="patients.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Patients</span>
+        </a>
+        <a href="doctors.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+          <span>Doctors</span>
+        </a>
+        <a href="appointments.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          <span>Appointments</span>
+        </a>
+        <a href="queue.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Patient Queue</span>
+        </a>
+        <a href="history.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+          <span>Appointment History</span>
+        </a>
+
+        <div class="nav-divider" role="separator"></div>
+
+        <a href="#settings-modal" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+        <a href="#logout-modal" class="nav-link nav-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-illustration" aria-hidden="true">
+        <svg viewBox="0 0 220 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 105 Q55 72 115 92 T220 84 L220 118 L0 118 Z" fill="#147D83" opacity="0.26"/>
+          <path d="M0 110 Q75 88 150 100 T220 96 L220 118 L0 118 Z" fill="#55C5B7" opacity="0.22"/>
+          <rect x="44" y="42" width="132" height="66" rx="6" fill="#E8F5F3" opacity="0.95"/>
+          <rect x="76" y="24" width="68" height="84" rx="6" fill="#FFFFFF"/>
+          <rect x="97" y="12" width="26" height="22" rx="11" fill="#147D83"/>
+          <path d="M110 17 V29 M104 23 H116" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <rect x="86" y="42" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="104" y="42" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="122" y="42" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="86" y="60" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="104" y="60" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="122" y="60" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="54" y="56" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="54" y="74" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="154" y="56" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="154" y="74" width="12" height="10" rx="2" fill="#BCE3DF"/>
+          <rect x="101" y="84" width="18" height="24" rx="3" fill="#147D83"/>
+          <circle cx="28" cy="86" r="12" fill="#55C5B7" opacity="0.7"/>
+          <circle cx="192" cy="88" r="11" fill="#55C5B7" opacity="0.7"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <label for="sidebar-toggle" class="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </label>
+          <div class="page-heading-icon sun-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </div>
+          <div class="page-title-block">
+            <h1 class="page-title">Good Morning, Administrator!</h1>
+            <p class="page-subtitle">Here's what's happening at your clinic today.</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" placeholder="Search patients, doctors, appointments..." aria-label="Search clinic records">
+          </div>
+
+          <details class="notif-details">
+            <summary class="notif-trigger" aria-label="View notifications">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </summary>
+            <div class="notif-dropdown">
+              <div class="notif-header">
+                <span>Clinic Alerts</span>
+                <span class="badge badge-general">3 New</span>
+              </div>
+              <div class="notif-item">
+                Token <strong>A-012</strong> (Rohan Kumar) entered Consultation Room 102.
+                <span class="notif-time">2 mins ago</span>
+              </div>
+              <div class="notif-item">
+                <strong>Emergency Priority:</strong> Token E-001 assigned to Cardiology Desk.
+                <span class="notif-time">9 mins ago</span>
+              </div>
+              <div class="notif-item">
+                Dr. Meera Krishnan marked <strong>Available</strong> for Pediatrics OPD.
+                <span class="notif-time">24 mins ago</span>
+              </div>
+            </div>
+          </details>
+
+          <div class="admin-profile">
+            <img src="images/admin-avatar.jpg" alt="Administrator Profile" class="admin-avatar">
+            <div class="admin-info">
+              <span class="admin-name">Administrator</span>
+              <span class="admin-role">Clinic Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="content-area fade-in">
+        <!-- Row 1: Four Key Statistics Cards -->
+        <section class="stats-grid" aria-label="Clinic Overview Statistics">
+          <article class="stat-card tint-blue">
+            <div class="stat-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Total Patients</p>
+              <p class="stat-value" id="stat-total-patients">250</p>
+              <p class="stat-trend up">&uarr; +12% from last month</p>
+            </div>
+          </article>
+
+          <article class="stat-card tint-mint">
+            <div class="stat-icon icon-mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Available Doctors</p>
+              <p class="stat-value" id="stat-available-doctors">12</p>
+              <p class="stat-trend up">&uarr; +2 new doctors</p>
+            </div>
+          </article>
+
+          <article class="stat-card tint-purple">
+            <div class="stat-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Today's Appointments</p>
+              <p class="stat-value" id="stat-today-appointments">35</p>
+              <p class="stat-trend up">&uarr; +18% from yesterday</p>
+            </div>
+          </article>
+
+          <article class="stat-card tint-amber">
+            <div class="stat-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-body">
+              <p class="stat-label">Waiting Patients</p>
+              <p class="stat-value" id="stat-waiting-patients">08</p>
+              <p class="stat-trend down">&darr; -20% from yesterday</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 2: Two-Column Main Content -->
+        <section class="dashboard-grid" aria-label="Appointments and Queue Overview">
+          <!-- Left: Today's Appointments -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title">Today's Appointments</h2>
+                  <p class="card-subtitle">List of scheduled consultations for today.</p>
+                </div>
+              </div>
+              <a href="appointments.html" class="btn btn-outline btn-sm">
+                View All
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient Name</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-appointments-body">
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <span class="avatar-initials av-blue">RK</span>
+                        <span>Rohan Kumar</span>
+                      </div>
+                    </td>
+                    <td>Dr. Ananya Rao</td>
+                    <td>General Medicine</td>
+                    <td>09:30 AM</td>
+                    <td><span class="badge badge-consulting">Consulting</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <span class="avatar-initials av-amber">SP</span>
+                        <span>Sneha Patel</span>
+                      </div>
+                    </td>
+                    <td>Dr. Vikram Shetty</td>
+                    <td>Cardiology</td>
+                    <td>10:00 AM</td>
+                    <td><span class="badge badge-waiting">Waiting</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <span class="avatar-initials av-purple">AM</span>
+                        <span>Arjun Menon</span>
+                      </div>
+                    </td>
+                    <td>Dr. Priya Nair</td>
+                    <td>Orthopedics</td>
+                    <td>10:30 AM</td>
+                    <td><span class="badge badge-scheduled">Scheduled</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <span class="avatar-initials av-teal">KR</span>
+                        <span>Kavya R</span>
+                      </div>
+                    </td>
+                    <td>Dr. Rakesh Bhat</td>
+                    <td>Dermatology</td>
+                    <td>11:00 AM</td>
+                    <td><span class="badge badge-scheduled">Scheduled</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <span class="avatar-initials av-indigo">MG</span>
+                        <span>Manish Gowda</span>
+                      </div>
+                    </td>
+                    <td>Dr. Meera Krishnan</td>
+                    <td>Pediatrics</td>
+                    <td>11:30 AM</td>
+                    <td><span class="badge badge-scheduled">Scheduled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Patient Queue Overview -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title">Patient Queue Overview</h2>
+                  <p class="card-subtitle">Real-time queue status at the clinic.</p>
+                </div>
+              </div>
+              <a href="queue.html" class="btn btn-outline btn-sm">Live Queue</a>
+            </div>
+
+            <div class="card-body">
+              <div class="queue-overview-wrap">
+                <div class="donut-chart" id="dashboard-donut" role="img" aria-label="Queue breakdown">
+                  <div class="donut-center">
+                    <span class="donut-label">Total</span>
+                    <span class="donut-total" id="donut-total-count">35</span>
+                    <span class="donut-unit">Patients</span>
+                  </div>
+                </div>
+
+                <ul class="queue-legend">
+                  <li class="legend-item">
+                    <span class="legend-left">
+                      <span class="legend-dot dot-consulting" aria-hidden="true"></span>
+                      Currently Consulting
+                    </span>
+                    <span class="legend-count" id="legend-consulting-count">05</span>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-left">
+                      <span class="legend-dot dot-waiting" aria-hidden="true"></span>
+                      Waiting Patients
+                    </span>
+                    <span class="legend-count" id="legend-waiting-count">08</span>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-left">
+                      <span class="legend-dot dot-completed" aria-hidden="true"></span>
+                      Completed Consultations
+                    </span>
+                    <span class="legend-count" id="legend-completed-count">22</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="queue-overview-footer">
+                <span id="active-token-summary">Active Token: <strong style="color: var(--navy-primary);">A-012</strong> (Room 102)</span>
+                <a href="queue.html" style="color: var(--teal-secondary); font-weight: 600;">Manage Queue &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: Doctor Availability Section -->
+        <section class="card" aria-label="Doctor Availability">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+              </div>
+              <div>
+                <h2 class="card-title">Doctor Availability</h2>
+                <p class="card-subtitle">Currently available doctors for consultation.</p>
+              </div>
+            </div>
+            <a href="doctors.html" class="btn btn-outline btn-sm">
+              View All Doctors
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="card-body">
+            <div class="doctors-grid-4" id="dashboard-doctors-grid">
+              <article class="doctor-card">
+                <div class="doctor-card-top">
+                  <img src="images/doc-ananya.svg" alt="Dr. Ananya Rao" class="doctor-avatar">
+                  <div class="doctor-meta">
+                    <h3 class="doctor-name">Dr. Ananya Rao</h3>
+                    <p class="doctor-role">General Physician</p>
+                    <p class="doctor-dept">General Medicine</p>
+                  </div>
+                </div>
+                <div class="doctor-card-footer">
+                  <span class="badge badge-available"><span class="badge-dot"></span>Available</span>
+                  <a href="appointments.html" class="btn-icon" title="Book Appointment with Dr. Ananya Rao" aria-label="Book appointment with Dr. Ananya Rao">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="doctor-card">
+                <div class="doctor-card-top">
+                  <img src="images/doc-vikram.svg" alt="Dr. Vikram Shetty" class="doctor-avatar">
+                  <div class="doctor-meta">
+                    <h3 class="doctor-name">Dr. Vikram Shetty</h3>
+                    <p class="doctor-role">Cardiologist</p>
+                    <p class="doctor-dept">Cardiology</p>
+                  </div>
+                </div>
+                <div class="doctor-card-footer">
+                  <span class="badge badge-available"><span class="badge-dot"></span>Available</span>
+                  <a href="appointments.html" class="btn-icon" title="Book Appointment with Dr. Vikram Shetty" aria-label="Book appointment with Dr. Vikram Shetty">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="doctor-card">
+                <div class="doctor-card-top">
+                  <img src="images/doc-priya.jpg" alt="Dr. Priya Nair" class="doctor-avatar">
+                  <div class="doctor-meta">
+                    <h3 class="doctor-name">Dr. Priya Nair</h3>
+                    <p class="doctor-role">Orthopedic Surgeon</p>
+                    <p class="doctor-dept">Orthopedics</p>
+                  </div>
+                </div>
+                <div class="doctor-card-footer">
+                  <span class="badge badge-available"><span class="badge-dot"></span>Available</span>
+                  <a href="appointments.html" class="btn-icon" title="Book Appointment with Dr. Priya Nair" aria-label="Book appointment with Dr. Priya Nair">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="doctor-card">
+                <div class="doctor-card-top">
+                  <img src="images/doc-rakesh.jpg" alt="Dr. Rakesh Bhat" class="doctor-avatar">
+                  <div class="doctor-meta">
+                    <h3 class="doctor-name">Dr. Rakesh Bhat</h3>
+                    <p class="doctor-role">Dermatologist</p>
+                    <p class="doctor-dept">Dermatology</p>
+                  </div>
+                </div>
+                <div class="doctor-card-footer">
+                  <span class="badge badge-available"><span class="badge-dot"></span>Available</span>
+                  <a href="appointments.html" class="btn-icon" title="Book Appointment with Dr. Rakesh Bhat" aria-label="Book appointment with Dr. Rakesh Bhat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Pure CSS Settings Modal -->
+  <div id="settings-modal" class="css-modal" role="dialog" aria-labelledby="settings-title">
+    <div class="css-modal-card">
+      <div class="css-modal-header">
+        <h3 id="settings-title">Clinic System Settings</h3>
+        <a href="#" class="modal-close" aria-label="Close modal">&times;</a>
+      </div>
+      <div class="css-modal-body">
+        <div class="setting-row">
+          <div>
+            <span>Clinic Operating Hours</span><br>
+            <small>Mon – Sat • 08:30 AM – 08:00 PM</small>
+          </div>
+          <span class="badge badge-available">Active</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <span>Token Prefix Series</span><br>
+            <small>Standard: A-001 • Emergency: E-001</small>
+          </div>
+          <span class="code-pill">AUTO-INC</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <span>Average Slot Duration</span><br>
+            <small>15 minutes per OPD consultation</small>
+          </div>
+          <span class="code-pill">15 MIN</span>
+        </div>
+      </div>
+      <div class="css-modal-footer">
+        <a href="#" class="btn btn-primary btn-sm">Done</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure CSS Logout Modal -->
+  <div id="logout-modal" class="css-modal" role="dialog" aria-labelledby="logout-title">
+    <div class="css-modal-card">
+      <div class="css-modal-header">
+        <h3 id="logout-title">End Administrator Session?</h3>
+        <a href="#" class="modal-close" aria-label="Close modal">&times;</a>
+      </div>
+      <div class="css-modal-body">
+        <p>You are currently signed in as <strong>Administrator (Clinic Admin)</strong>. All pending patient queues remain active on the reception display.</p>
+      </div>
+      <div class="css-modal-footer">
+        <a href="#" class="btn btn-ghost btn-sm">Stay Signed In</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Confirm Logout</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
