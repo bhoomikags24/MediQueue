@@ -40,7 +40,11 @@ public class MediQueueServer {
             port = Integer.parseInt(envPort.trim());
         }
 
-        ClinicStore store = new ClinicStore(webRoot.resolve("data").resolve("mediqueue-data.json"));
+        String envDataDir = System.getenv("DATA_DIR");
+        Path dataDir = (envDataDir != null && !envDataDir.isBlank())
+                ? Paths.get(envDataDir.trim()).toAbsolutePath().normalize()
+                : webRoot.resolve("data");
+        ClinicStore store = new ClinicStore(dataDir.resolve("mediqueue-data.json"));
         HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
 
         server.createContext("/api/health", exchange -> {
@@ -173,7 +177,9 @@ public class MediQueueServer {
             if (path == null || path.equals("/")) {
                 path = "/index.html";
             }
-            if (path.contains("..") || path.startsWith("/src/") || path.startsWith("/out/") || path.startsWith("/data/")) {
+            if (path.contains("..") || path.startsWith("/src/") || path.startsWith("/out/") || path.startsWith("/data/")
+                    || path.startsWith("/.git/") || path.equals("/Dockerfile") || path.equals("/.dockerignore")
+                    || path.equals("/start-mediqueue.bat")) {
                 sendText(exchange, 403, "Forbidden");
                 return;
             }
